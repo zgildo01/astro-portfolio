@@ -97,7 +97,14 @@ describe("case-study content to listing and detail DOM", () => {
   });
 
   it("renders the real parsed published note into a matching card and static route", async () => {
-    const parsed = parseWorkMarkdown(note());
+    const approach =
+      "Requests follow controller -> service -> policy while retries > 0.";
+    const parsed = parseWorkMarkdown(
+      note().replace(
+        "The generator reads documented source comments.",
+        approach
+      )
+    );
     expect(parsed).not.toBeNull();
     state.cases = [parsed!];
     const paths = await getStaticPaths();
@@ -112,6 +119,9 @@ describe("case-study content to listing and detail DOM", () => {
     expect(
       document.querySelector("#approach")?.closest("section")?.textContent
     ).toContain("Read source comments");
+    const section = document.querySelector("#approach")?.closest("section");
+    expect(section?.querySelector("h2 + p")?.textContent).toBe(approach);
+    expect(section?.querySelector("blockquote")).toBeNull();
   });
 
   it("accepts publication capitalization without losing routes or content", async () => {

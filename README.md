@@ -110,6 +110,8 @@ Do not add a `# Title` in the body; `title` in frontmatter supplies it. Paragrap
 
 **Case-study bodies currently support plain prose only.** Do not use bullets, numbered lists, extra headings, bold or italic formatting, Markdown links, wikilinks, images, embeds, code, tables, blockquotes, callouts, HTML or Obsidian comments. The `technologies` and `workflow.steps` YAML lists are supported; body lists are not.
 
+Inline arrows such as `controller -> service -> policy` and comparisons such as `retries > 0` are supported in body paragraphs.
+
 The optional `workflow` renders a simple ordered diagram in one of the four sections. Set `section` to `problem`, `contribution`, `approach` or `outcome`, and provide **two to eight** single-line text values in `steps`. These are its only supported keys.
 
 ### Draft and published behavior

@@ -325,6 +325,17 @@ describe("parseWorkMarkdown", () => {
     );
   });
 
+  it("preserves inline arrows and greater-than comparisons as ordinary prose", () => {
+    const prose =
+      "Requests follow a controller -> service -> policy flow while retries > 0 and capacity >= 1.";
+    const source = publishedNote.replace(
+      "The extension reads documentation comments from Python functions and classes.\n\nGeneration runs manually, with integration points for future CI use.",
+      prose
+    );
+
+    expect(parseWorkMarkdown(source)?.sections[2].paragraphs).toEqual([prose]);
+  });
+
   it.each([
     "<script>private_payload</script>",
     "<!-- private_payload -->",
