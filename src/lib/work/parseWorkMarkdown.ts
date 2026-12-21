@@ -41,7 +41,7 @@ function plainText(value: unknown): value is string {
 
 function unsupportedProse(text: string): boolean {
   return (
-    /[<>[\]`*|]|\p{Cc}|\p{Cf}/u.test(text) ||
+    /[<[\]`*|]|\p{Cc}|\p{Cf}/u.test(text) ||
     /(?:__|~~|%%)|(?:^|\s)_[^\n]+_(?=\s|[.,!?;:]|$)/.test(text) ||
     /^\s*(?:#|>|[-+]\s|\d+[.)]\s|~{3,})/.test(text) ||
     /^\s*(?:-\s*){3,}$|^\s*(?:_\s*){3,}$/.test(text) ||
