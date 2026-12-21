@@ -30,6 +30,7 @@
     "test:accessibility": "node tests/e2e/accessibility.mjs",
     "test:release": "node scripts/verify-release.mjs",
     "audit:dependencies": "npm audit --audit-level=low",
+    "audit:fix": "npm audit fix --package-lock-only --ignore-scripts --audit-level=low --force=false",
     "build": "astro build",
     "build:verify": "node scripts/verify-pr-build.mjs",
     "build:pdf": "node scripts/generate-resume-pdf.mjs",
@@ -52,10 +53,13 @@
     "esbuild": true
   },
   "overrides": {
-    "miniflare@5.20261019.2-beta": {
-      "undici": "7.30.1"
+    "svgo@^4.1.0": {
+      "css-what": "^8.1.0"
     },
-    "minimatch": "^11.0.1"
+    "css-select@^6.0.0": {
+      "css-what": "^8.1.0"
+    },
+    "minimatch": "^11.0.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
