@@ -327,4 +327,4 @@ npm run audit:dependencies
 
 Run the full validation suite before releasing changed dependencies. Automatic fixing does not force upgrades outside the declared ranges. If a vulnerability has no compatible fix, the audit still blocks the build; review the dependency or its override explicitly rather than disabling the check.
 
-The current SVGO 4 and css-select 6 overrides require the patched `css-what` 8.x line starting at `8.1.0`, while upstream still declares version 7. Selector parsing and SVG optimization compatibility were checked for these overrides; reassess them when upstream supports a patched version directly.
+SVGO 4 currently declares older selector dependencies. Its scoped overrides select `css-select` 7 and the patched `css-what` 8.x line starting at `8.1.0`. The selector upgrade allows a patched `domutils` 4 dependency. Selector matching, SVG styling and local references are covered by compatibility checks; reassess these overrides when SVGO adopts the patched dependencies directly.
