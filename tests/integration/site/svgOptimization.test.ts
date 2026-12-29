@@ -7,14 +7,14 @@ describe("SVG optimization dependency compatibility", () => {
     const result = optimize(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
         <style>
-          .content > .accent {
+          .content[data-zone="primary"] > .accent:not([data-state="muted"]) {
             fill: #123456;
             stroke: #654321;
             stroke-width: 2;
           }
         </style>
-        <g class="content">
-          <path class="accent" d="M2 2h16v16H2z"/>
+        <g class="content" data-zone="primary">
+          <path class="accent" data-state="active" d="M2 2h16v16H2z"/>
         </g>
       </svg>
     `);
